@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ネコクロ | 会計コンサルタント・IFA・事業主支援アドバイザー</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark:      '#0D0D0D',
+              charcoal:  '#181818',
+              surface:   '#1F1F1F',
+              gold:      '#D4AF37',
+              goldLight: '#F0D878',
+              goldDim:   '#8A7020',
+              grayText:  '#9CA3AF',
+            }
+          },
+          fontFamily: {
+            sans:  ['Noto Sans JP', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          letterSpacing: {
+            widest2: '0.25em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===================================================
+       NECOKRO — Obsidian Luxe Design System
+       Philosophy: 漆黒×琥珀ゴールド / 精緻・格調・信頼
+       =================================================== */
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0D0D0D;
+      color: #E5E7EB;
+      font-family: 'Noto Sans JP', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---- Selection ---- */
+    ::selection { background: #D4AF37; color: #0D0D0D; }
+
+    /* ---- Gold Gradient Text ---- */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F0D878 50%, #C5A028 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ---- Serif Display ---- */
+    .font-display {
+      font-family: 'Playfair Display', 'Noto Sans JP', serif;
+    }
+
+    /* ---- Horizontal gold rule ---- */
+    .gold-rule {
+      display: block;
+      width: 3rem;
+      height: 2px;
+      background: linear-gradient(90deg, #D4AF37, transparent);
+      border-radius: 1px;
+    }
+
+    /* ---- Scroll fade-in ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.23, 1, 0.32, 1),
+                  transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ---- Noise texture overlay ---- */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ---- Hero grid pattern ---- */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right,  rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* ---- Service card ---- */
+    .service-card {
+      background: #181818;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 1.25rem;
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(212,175,55,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(212,175,55,0.08);
+    }
+    .service-card:hover .card-icon {
+      background: #D4AF37;
+      color: #0D0D0D;
+    }
+    .card-icon {
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ---- Strength item ---- */
+    .strength-item {
+      border-left: 2px solid rgba(212,175,55,0.2);
+      transition: border-color 0.3s ease;
+    }
+    .strength-item:hover { border-color: #D4AF37; }
+
+    /* ---- Quiz option button ---- */
+    .quiz-option {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 0.875rem;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .quiz-option:hover {
+      border-color: rgba(212,175,55,0.5);
+      background: rgba(212,175,55,0.05);
+      transform: translateX(4px);
+    }
+    .quiz-option:active { transform: scale(0.98); }
+
+    /* ---- Mobile menu ---- */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.23,1,0.32,1);
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ---- Animated pulse dot ---- */
+    @keyframes pulse-gold {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+    .pulse-dot { animation: pulse-gold 2s ease-in-out infinite; }
+
+    /* ---- Bounce arrow ---- */
+    @keyframes bounce-y {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(5px); }
+    }
+    .bounce-y { animation: bounce-y 1.8s ease-in-out infinite; }
+
+    /* ---- Floating cards ---- */
+    @keyframes float-a {
+      0%, 100% { transform: rotate(6deg) translateY(0); }
+      50%       { transform: rotate(6deg) translateY(-6px); }
+    }
+    @keyframes float-b {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50%       { transform: rotate(-3deg) translateY(-5px); }
+    }
+    .float-a { animation: float-a 4s ease-in-out infinite; }
+    .float-b { animation: float-b 4.5s ease-in-out infinite; }
+
+    /* ---- Progress bar ---- */
+    #progress-bar { transition: width 0.4s cubic-bezier(0.23,1,0.32,1); }
+
+    /* ---- Scrollbar ---- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+    /* ---- Nav link underline ---- */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: #D4AF37;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       ============================================================ -->
+  <header id="header"
+    class="fixed top-0 w-full z-50 transition-all duration-300"
+    style="background: rgba(13,13,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05);">
+
+    <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="ネコクロ トップへ">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+             style="background: linear-gradient(135deg,#D4AF37,#8A7020); transition: transform 0.3s ease;"
+             onmouseenter="this.style.transform='rotate(12deg)'"
+             onmouseleave="this.style.transform='rotate(0deg)'">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="#0D0D0D">
+            <path d="M4 3L2 9L7 8L9 3H4Z"/>
+            <path d="M20 3L22 9L17 8L15 3H20Z"/>
+            <circle cx="8"  cy="13" r="1.5"/>
+            <circle cx="16" cy="13" r="1.5"/>
+            <path d="M10.5 17C10.5 17 11.2 18 12 18C12.8 18 13.5 17 13.5 17"
+                  stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-xl font-bold tracking-[0.18em] text-white
+                       group-hover:text-brand-gold transition-colors duration-300">NECOKRO</span>
+          <span class="block text-[9px] tracking-[0.22em] font-medium uppercase"
+                style="color:#D4AF37;">Financial Strategy</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#about"     class="nav-link text-xs font-medium tracking-[0.15em] text-gray-400 hover:text-white transition-colors uppercase">Vision</a>
+        <a href="#services"  class="nav-link text-xs font-medium tracking-[0.15em] text-gray-400 hover:text-white transition-colors uppercase">Services</a>
+        <a href="#strengths" class="nav-link text-xs font-medium tracking-[0.15em] text-gray-400 hover:text-white transition-colors uppercase">Features</a>
+        <a href="#simulator" class="nav-link text-xs font-medium tracking-[0.15em] text-gray-400 hover:text-white transition-colors uppercase">Diagnosis</a>
+        <a href="#office"    class="nav-link text-xs font-medium tracking-[0.15em] text-gray-400 hover:text-white transition-colors uppercase">Office</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn"
+              class="md:hidden text-gray-400 hover:text-brand-gold transition-colors"
+              aria-label="メニューを開く">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu"
+         style="background:#181818; border-bottom:1px solid rgba(255,255,255,0.05);">
+      <nav class="flex flex-col px-6 py-4 gap-1">
+        <a href="#about"     class="py-3 text-sm font-medium tracking-wider text-gray-300 hover:text-brand-gold transition-colors border-b border-white/5">Vision</a>
+        <a href="#services"  class="py-3 text-sm font-medium tracking-wider text-gray-300 hover:text-brand-gold transition-colors border-b border-white/5">Services</a>
+        <a href="#strengths" class="py-3 text-sm font-medium tracking-wider text-gray-300 hover:text-brand-gold transition-colors border-b border-white/5">Features</a>
+        <a href="#simulator" class="py-3 text-sm font-medium tracking-wider text-gray-300 hover:text-brand-gold transition-colors border-b border-white/5">Diagnosis</a>
+        <a href="#office"    class="py-3 text-sm font-medium tracking-wider text-gray-300 hover:text-brand-gold transition-colors">Office</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="relative min-h-screen flex items-center overflow-hidden pt-[72px] noise">
+
+    <!-- Background glows -->
+    <div class="absolute inset-0 hero-grid z-0"></div>
+    <div class="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full z-0"
+         style="background:radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); filter:blur(40px);"></div>
+    <div class="absolute bottom-1/4 right-1/5 w-[400px] h-[400px] rounded-full z-0"
+         style="background:radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%); filter:blur(60px);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full
+                grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+      <!-- Text area -->
+      <div class="lg:col-span-7 space-y-10">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase"
+             style="background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.2); color:#D4AF37;">
+          <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background:#D4AF37;"></span>
+          Business Strategy &amp; Finance Partner
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.1] tracking-tight text-white">
+          あなたの事業と資産に<br>
+          <span class="font-display italic font-normal text-gold-gradient">確かな針路</span>を
+        </h1>
+
+        <!-- Body -->
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed font-light max-w-2xl">
+          激変する経済環境下で、攻めの資金調達と守りの財務戦略をシームレスに。
+          ネコクロは、会計・個人資産形成（IFA）・助成金活用を組み合わせた
+          包括的な経営支援で、事業主の一歩先を照らす羅針盤となります。
+        </p>
+
+        <!-- Three pillars -->
+        <div class="grid grid-cols-3 gap-6 pt-6 max-w-lg"
+             style="border-top:1px solid rgba(255,255,255,0.08);">
+          <div>
+            <span class="block font-display text-2xl font-bold text-gold-gradient">Accounting</span>
+            <span class="block text-xs text-gray-500 mt-1">未来志向の会計設計</span>
+          </div>
+          <div class="px-4" style="border-left:1px solid rgba(255,255,255,0.08); border-right:1px solid rgba(255,255,255,0.08);">
+            <span class="block font-display text-2xl font-bold text-gold-gradient">IFA</span>
+            <span class="block text-xs text-gray-500 mt-1">独立中立の資産成長</span>
+          </div>
+          <div>
+            <span class="block font-display text-2xl font-bold text-gold-gradient">Grants</span>
+            <span class="block text-xs text-gray-500 mt-1">助成金・資金調達支援</span>
+          </div>
+        </div>
+
+        <!-- Scroll CTA -->
+        <div>
+          <a href="#about"
+             class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand-gold transition-colors duration-300">
+            <span>私たちの理念と強みを知る</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 bounce-y"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual card -->
+      <div class="lg:col-span-5 hidden lg:block">
+        <div class="relative max-w-[400px] mx-auto">
+
+          <!-- Main card -->
+          <div class="relative rounded-3xl p-8 flex flex-col justify-between overflow-hidden"
+               style="background:linear-gradient(145deg,#1F1F1F,#0D0D0D);
+                      border:1px solid rgba(255,255,255,0.08);
+                      box-shadow:0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+                      min-height:320px;">
+
+            <!-- Card header -->
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] text-gray-500 uppercase tracking-widest">Portfolio Strategy</span>
+                <h3 class="text-base font-bold text-white mt-0.5">NECOKRO Engine</h3>
+              </div>
+              <span class="w-8 h-8 rounded-full flex items-center justify-center"
+                    style="background:rgba(212,175,55,0.1); color:#D4AF37;">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+              </span>
+            </div>
+
+            <!-- SVG chart -->
+            <div class="my-6">
+              <svg class="w-full h-28" viewBox="0 0 100 40" fill="none">
+                <defs>
+                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#D4AF37" stop-opacity="0.15"/>
+                    <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 35 Q15 28 30 14 T60 22 T90 4"
+                      stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                <path d="M0 35 Q15 28 30 14 T60 22 T90 4 L100 40 L0 40 Z"
+                      fill="url(#chartFill)"/>
+                <circle cx="30" cy="14" r="2.5" fill="#1F1F1F" stroke="#D4AF37" stroke-width="1.5"/>
+                <circle cx="60" cy="22" r="2.5" fill="#1F1F1F" stroke="#D4AF37" stroke-width="1.5"/>
+                <circle cx="90" cy="4"  r="3.5" fill="#D4AF37"/>
+              </svg>
+            </div>
+
+            <!-- Card footer stats -->
+            <div class="grid grid-cols-2 gap-4 pt-4"
+                 style="border-top:1px solid rgba(255,255,255,0.05);">
+              <div>
+                <span class="text-[10px] text-gray-500 uppercase block">Efficiency</span>
+                <span class="text-sm font-semibold text-white">+34.8% Up</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-gray-500 uppercase block">Stability</span>
+                <span class="text-sm font-semibold" style="color:#D4AF37;">AAA Stable</span>
+              </div>
+            </div>
+          </div>
+
+          
+          <!-- Floating badge A 
+          <div class="absolute -top-5 -right-5 w-28 h-28 rounded-2xl p-4 flex flex-col justify-between float-a"
+               style="background:#1F1F1F; border:1px solid rgba(255,255,255,0.08);
+                      box-shadow:0 12px 32px rgba(0,0,0,0.5);">
+            <i data-lucide="shield-check" class="w-5 h-5" style="color:#D4AF37;"></i>
+            <div>
+              <span class="text-[9px] text-gray-500 block">Risk Management</span>
+              <span class="text-xs font-bold text-white">最適化</span>
+            </div>
+          </div>
+
+          -- Floating badge B --
+          <div class="absolute -bottom-5 -left-5 rounded-2xl p-3 flex items-center gap-3 float-b"
+               style="background:#1F1F1F; border:1px solid rgba(255,255,255,0.08);
+                      box-shadow:0 12px 32px rgba(0,0,0,0.5);">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center"
+                 style="background:rgba(52,211,153,0.1); color:#34D399;">
+              <i data-lucide="coins" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <span class="text-[9px] text-gray-500 block">助成金最大活用</span>
+              <span class="text-xs font-bold text-white">受給率向上</span>
+            </div>
+          </div>
+          -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VISION / ABOUT SECTION
+       ============================================================ -->
+  <section id="about" class="py-28 relative overflow-hidden"
+           style="background:#181818;">
+
+    <!-- Decorative vertical line -->
+    <div class="absolute left-1/2 top-0 bottom-0 w-px hidden lg:block"
+         style="background:linear-gradient(to bottom, transparent, rgba(212,175,55,0.1), transparent);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+      <!-- Left: Philosophy card -->
+      <div class="lg:col-span-5 reveal">
+        <div class="relative rounded-2xl p-8 space-y-6 overflow-hidden"
+             style="background:#0D0D0D; border:1px solid rgba(255,255,255,0.06);
+                    box-shadow:0 24px 64px rgba(0,0,0,0.4);">
+          <!-- Gold accent bar -->
+          <div style="width:2.5rem; height:3px; background:linear-gradient(90deg,#D4AF37,transparent); border-radius:2px;"></div>
+
+          <h3 class="text-2xl font-bold text-white leading-snug">
+            暗闇でも本質を見抜く<br>「猫の目」のように。
+          </h3>
+
+          <p class="text-gray-400 text-sm leading-relaxed font-light">
+            「ネコクロ」という名は、暗闇でも俊敏に動き、確かな目をもつ黒猫に由来します。
+            不透明で先の見えづらい経営環境下においても、財務の健全化と資産形成における
+            真の課題と突破口をいち早く見出し、お客様の事業をスマートにナビゲートします。
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-4"
+               style="border-top:1px solid rgba(255,255,255,0.05);">
+            <div>
+              <span class="text-xs font-semibold block mb-1" style="color:#D4AF37;">経営の黒字化支援</span>
+              <p class="text-xs text-gray-500">無駄を削ぎ落とし、筋肉質な財務体質へと変革します。</p>
+            </div>
+            <div class="pl-4" style="border-left:1px solid rgba(255,255,255,0.05);">
+              <span class="text-xs font-semibold block mb-1" style="color:#D4AF37;">中立なIFA提案</span>
+              <p class="text-xs text-gray-500">特定の金融機関に縛られない本質的な資産配分。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Profile text -->
+      <div class="lg:col-span-7 space-y-8 reveal reveal-delay-1">
+
+        <div class="space-y-3">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase block" style="color:#D4AF37;">
+            Vision &amp; Professional
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-snug">
+            会計・金融・国の支援策を<br>
+            1つの線で結び、強固な経営を創る。
+          </h2>
+          <div style="width:2.5rem; height:2px; background:linear-gradient(90deg,#D4AF37,transparent); border-radius:1px;"></div>
+        </div>
+
+        <div class="space-y-5 text-gray-400 text-sm sm:text-base leading-relaxed font-light">
+          <p>
+            私たちは、単なる「帳簿の整理人」でも「金融商品の販売員」でもありません。
+            会計コンサルタントとしての<strong class="text-white font-medium">「財務分析力」</strong>、
+            独立系ファイナンシャルアドバイザーとしての<strong class="text-white font-medium">「資産設計力」</strong>、
+            そして行政の助成金を巧みに活用する<strong class="text-white font-medium">「事業主支援アドバイザーとしての企画力」</strong>。
+            この3つをかけ合わせ、統合的な財務最適化をご提案できることが最大の強みです。
+          </p>
+          <p>
+            代表の鈴木智良は、長年にわたり中小企業および個人事業主の財務再生や
+            資金繰り改善に尽力してまいりました。「経営者様が本業に100%集中できる
+            財務環境を創ること」をミッションに掲げ、伴走支援を徹底しています。
+          </p>
+        </div>
+
+        <!-- Representative card (no photo) -->
+        <div class="rounded-xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+             style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+          <div class="space-y-1">
+            <span class="text-[10px] text-gray-500 tracking-widest uppercase">Representative</span>
+            <h4 class="text-lg font-bold text-white flex items-baseline gap-2">
+              鈴木 智良
+              <span class="text-xs font-normal" style="color:#D4AF37;">Tomoyoshi Suzuki</span>
+            </h4>
+            <p class="text-xs text-gray-400">会計コンサルタント / IFA / 事業主支援アドバイザー</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-[10px] text-gray-300"
+                  style="background:#1F1F1F; border:1px solid rgba(255,255,255,0.08);">
+              資金調達スペシャリスト
+            </span>
+            <span class="px-3 py-1 rounded-full text-[10px] text-gray-300"
+                  style="background:#1F1F1F; border:1px solid rgba(255,255,255,0.08);">
+              資産運用アドバイザー（IFA）
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES SECTION
+       ============================================================ -->
+  <section id="services" class="py-28 relative overflow-hidden"
+           style="background:#0D0D0D;">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Section header -->
+      <div class="text-center max-w-3xl mx-auto mb-20 space-y-4 reveal">
+        <span class="text-xs font-semibold tracking-[0.2em] uppercase" style="color:#D4AF37;">Services</span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white">ネコクロの3つの柱</h2>
+        <div class="mx-auto" style="width:3rem; height:2px; background:linear-gradient(90deg,transparent,#D4AF37,transparent); border-radius:1px;"></div>
+        <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed">
+          会計コンサルティングから、中立な立場での個人資産形成、
+          国や自治体の支援制度活用まで、<br>事業主様のライフサイクル全体を
+          包括的にサポートいたします。
+        </p>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Card 1: Accounting -->
+        <div class="service-card p-8 flex flex-col justify-between reveal reveal-delay-1">
+          <div class="space-y-5">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center card-icon"
+                 style="background:rgba(212,175,55,0.1); color:#D4AF37;">
+              <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-[10px] tracking-widest uppercase font-display block mb-1" style="color:#D4AF37;">
+                01. Accounting
+              </span>
+              <h3 class="text-xl font-bold text-white">会計コンサルタント</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed font-light">
+              過去の数値を整理するだけの「記帳代行」にとどまらず、未来の事業計画・
+              キャッシュフローに基づいた戦略的会計体制を構築します。
+              銀行交渉を優位に進める財務体質の強化や、管理会計の導入をサポートします。
+            </p>
+          </div>
+          <ul class="mt-8 pt-6 space-y-2.5 text-xs text-gray-400"
+              style="border-top:1px solid rgba(255,255,255,0.05);">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              未来予測型キャッシュフロー経営の設計
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              銀行交渉・格付け対策のアドバイス
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              予算実績管理とボトルネック分析
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2: IFA -->
+        <div class="service-card p-8 flex flex-col justify-between reveal reveal-delay-2">
+          <div class="space-y-5">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center card-icon"
+                 style="background:rgba(212,175,55,0.1); color:#D4AF37;">
+              <i data-lucide="line-chart" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-[10px] tracking-widest uppercase font-display block mb-1" style="color:#D4AF37;">
+                02. IFA Portfolio
+              </span>
+              <h3 class="text-xl font-bold text-white">金融アドバイザー（IFA）</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed font-light">
+              独立系ファイナンシャルアドバイザー（IFA）として、特定の金融機関の意向に
+              左右されない、お客様本位の中立的な資産運用・保全アドバイスを行います。
+              経営者個人の資産形成や、事業承継を見据えた資金準備を支援します。
+            </p>
+          </div>
+          <ul class="mt-8 pt-6 space-y-2.5 text-xs text-gray-400"
+              style="border-top:1px solid rgba(255,255,255,0.05);">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              中立なライフプラン・資産運用の設計
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              オーナー経営者向けの資産保全
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              退職金運用および事業承継に向けた計画
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Grants -->
+        <div class="service-card p-8 flex flex-col justify-between reveal reveal-delay-3">
+          <div class="space-y-5">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center card-icon"
+                 style="background:rgba(212,175,55,0.1); color:#D4AF37;">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-[10px] tracking-widest uppercase font-display block mb-1" style="color:#D4AF37;">
+                03. Business Support
+              </span>
+              <h3 class="text-xl font-bold text-white">事業主支援（助成金活用）</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed font-light">
+              「知っている人だけが得をしている」国や地方自治体の助成金・補助金。
+              制度の選定から申請要件のクリア、書類作成支援までを総合的にコンサルティング。
+              返済不要な資金を活用して、次の事業展開を強力に加速させます。
+            </p>
+          </div>
+          <ul class="mt-8 pt-6 space-y-2.5 text-xs text-gray-400"
+              style="border-top:1px solid rgba(255,255,255,0.05);">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              最適な助成金・補助金制度のスクリーニング
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              申請要件への適合性評価と事業計画書のアドバイス
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color:#D4AF37;"></i>
+              労働環境の整備を通じた受給率最大化
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STRENGTHS / WHY CHOOSE US
+       ============================================================ -->
+  <section id="strengths" class="py-28 relative overflow-hidden"
+           style="background:#181818;">
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div class="lg:col-span-6 space-y-10 reveal">
+
+        <div class="space-y-3">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase block" style="color:#D4AF37;">
+            Why Choose Us
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-snug">
+            なぜ「ネコクロ」が選ばれるのか
+          </h2>
+          <div style="width:2.5rem; height:2px; background:linear-gradient(90deg,#D4AF37,transparent); border-radius:1px;"></div>
+        </div>
+
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed font-light">
+          多くの専門家は「会計だけ」「保険だけ」「社労士業務だけ」と分業化されています。
+          しかし、経営者の課題は複雑に絡み合っています。ネコクロは、その全体像を鳥瞰し、
+          最も有利な選択肢をワンストップでご提示できるからこそ、高い評価をいただいています。
+        </p>
+
+        <div class="space-y-6">
+
+          <!-- Strength 1 -->
+          <div class="strength-item pl-5 py-1 space-y-1">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0"
+                    style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); color:#D4AF37;">1</span>
+              <h4 class="text-sm font-bold text-white">個別最適ではなく、財務の「全体最適」を追求</h4>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed pl-10">
+              助成金で調達したキャッシュを会計基準に乗せ、さらに中立なIFAポートフォリオとして
+              個人の資産成長につなげるという「財務の循環」を生み出します。
+            </p>
+          </div>
+
+          <!-- Strength 2 -->
+          <div class="strength-item pl-5 py-1 space-y-1">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0"
+                    style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); color:#D4AF37;">2</span>
+              <h4 class="text-sm font-bold text-white">徹底した「事業主・個人向け」に特化した中立のスタンス</h4>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed pl-10">
+              特定の金融グループや大企業の息がかかっていない独立系アドバイザー（IFA）であるため、
+              本当に有利な制度、本当に有益な金融商品のみをご提案可能です。
+            </p>
+          </div>
+
+          <!-- Strength 3 -->
+          <div class="strength-item pl-5 py-1 space-y-1">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0"
+                    style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); color:#D4AF37;">3</span>
+              <h4 class="text-sm font-bold text-white">助成金の採択・受給に向けた強固なアドバイザリー</h4>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed pl-10">
+              多くの企業が申請手続きの難しさに挫折する助成金制度。事業主様の現状に合わせ、
+              雇用整備や要件変更も含めて戦略的に並走します。
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: 3-in-1 visual -->
+      <div class="lg:col-span-6 reveal reveal-delay-1">
+        <div class="relative rounded-3xl p-8 flex flex-col justify-between overflow-hidden"
+             style="background:linear-gradient(145deg,#1A1A1A,#0D0D0D);
+                    border:1px solid rgba(255,255,255,0.06);
+                    box-shadow:0 32px 80px rgba(0,0,0,0.5);
+                    min-height:280px;">
+
+          <!-- Glow -->
+          <div class="absolute -bottom-8 -right-8 w-48 h-48 rounded-full pointer-events-none"
+               style="background:radial-gradient(circle,rgba(212,175,55,0.12),transparent 70%); filter:blur(20px);"></div>
+
+          <div class="flex justify-between items-center pb-4"
+               style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span class="text-xs text-gray-500 tracking-wider font-semibold uppercase">Total Financial Balance</span>
+            <span class="text-xs font-bold" style="color:#D4AF37;">Optimized ✔</span>
+          </div>
+
+          <div class="my-6 grid grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl text-center space-y-1.5"
+                 style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05);">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 mx-auto" style="color:#D4AF37;"></i>
+              <span class="text-[10px] text-gray-500 block">会計強化</span>
+              <span class="text-xs font-bold text-white">財務基盤 確固</span>
+            </div>
+            <div class="p-4 rounded-xl text-center space-y-1.5"
+                 style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05);">
+              <i data-lucide="line-chart" class="w-4 h-4 mx-auto" style="color:#D4AF37;"></i>
+              <span class="text-[10px] text-gray-500 block">個人資産</span>
+              <span class="text-xs font-bold text-white">資産自立</span>
+            </div>
+            <div class="p-4 rounded-xl text-center space-y-1.5"
+                 style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05);">
+              <i data-lucide="award" class="w-4 h-4 mx-auto" style="color:#D4AF37;"></i>
+              <span class="text-[10px] text-gray-500 block">助成金獲得</span>
+              <span class="text-xs font-bold text-white">無返済キャッシュ</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4"
+               style="border-top:1px solid rgba(255,255,255,0.05);">
+            <p class="text-xs text-gray-400 font-light leading-snug">
+              無駄を削り、有利な資金を呼び込み、それを確実に増やす。事業主の最適解。
+            </p>
+            <span class="font-display text-xl font-bold text-gold-gradient whitespace-nowrap ml-4">
+              3 in 1
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       INTERACTIVE DIAGNOSIS
+       ============================================================ -->
+  <section id="simulator" class="py-28 relative overflow-hidden"
+           style="background:#0D0D0D;">
+
+    <div class="max-w-3xl mx-auto px-6">
+
+      <!-- Section header -->
+      <div class="text-center mb-16 space-y-4 reveal">
+        <span class="text-xs font-semibold tracking-[0.2em] uppercase" style="color:#D4AF37;">
+          Interactive Diagnosis
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          資金調達・助成金可能性 簡易診断
+        </h2>
+        <div class="mx-auto" style="width:3rem; height:2px; background:linear-gradient(90deg,transparent,#D4AF37,transparent); border-radius:1px;"></div>
+        <p class="text-gray-400 text-sm font-light leading-relaxed">
+          いくつかの簡単な質問に答えるだけで、あなたの事業が活用できる
+          資金調達手段や助成金の傾向を、<br>その場で判定・解説します。
+        </p>
+      </div>
+
+      <!-- Quiz container -->
+      <div class="relative rounded-3xl p-8 sm:p-10 reveal reveal-delay-1"
+           style="background:#181818; border:1px solid rgba(255,255,255,0.08);
+                  box-shadow:0 32px 80px rgba(0,0,0,0.5);">
+
+        <!-- Progress -->
+        <div class="flex justify-between items-center mb-8">
+          <span class="text-xs text-gray-500 font-medium tracking-wider" id="step-label">STEP 1 of 4</span>
+          <div class="w-36 h-1 rounded-full overflow-hidden" style="background:#0D0D0D;">
+            <div id="progress-bar" class="h-full rounded-full" style="width:25%; background:linear-gradient(90deg,#D4AF37,#F0D878);"></div>
+          </div>
+        </div>
+
+        <!-- Question area -->
+        <div id="quiz-container" class="space-y-6">
+          <h3 class="text-lg sm:text-xl font-semibold text-white leading-snug" id="question-text">
+            Q1. 現在の事業形態はどちらですか？
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="options-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Result area (hidden by default) -->
+        <div id="result-container" class="hidden space-y-8">
+          <div class="text-center space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest block" style="color:#D4AF37;">
+              Diagnosis Result
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-white leading-snug" id="result-title"></h3>
+          </div>
+
+          <div class="rounded-2xl p-6 space-y-4"
+               style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05);">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                   style="background:rgba(212,175,55,0.1); color:#D4AF37;">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <span class="font-bold text-white text-sm">診断からのアドバイス</span>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed font-light" id="result-description"></p>
+          </div>
+
+          <div class="flex justify-center">
+            <button onclick="resetQuiz()"
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium text-gray-300 hover:text-brand-gold transition-all duration-200"
+                    style="border:1px solid rgba(255,255,255,0.1);"
+                    onmouseenter="this.style.borderColor='rgba(212,175,55,0.3)'"
+                    onmouseleave="this.style.borderColor='rgba(255,255,255,0.1)'">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              もう一度診断する
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       OFFICE INFORMATION
+       ============================================================ -->
+  <section id="office" class="py-28 relative overflow-hidden"
+           style="background:#181818;">
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+      <!-- Left: Office info -->
+      <div class="lg:col-span-5 space-y-8 reveal">
+
+        <div class="space-y-3">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase block" style="color:#D4AF37;">
+            Office Information
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">事務所概要</h2>
+          <div style="width:2.5rem; height:2px; background:linear-gradient(90deg,#D4AF37,transparent); border-radius:1px;"></div>
+        </div>
+
+        <div class="space-y-0">
+
+          <div class="flex gap-4 py-5" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div class="mt-0.5 shrink-0" style="color:#D4AF37;">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest block mb-1">屋号</span>
+              <span class="text-base font-bold text-white">ネコクロ</span>
+            </div>
+          </div>
+
+          <div class="flex gap-4 py-5" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div class="mt-0.5 shrink-0" style="color:#D4AF37;">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest block mb-1">代表者</span>
+              <span class="text-base font-bold text-white">鈴木 智良（すずき ともよし）</span>
+            </div>
+          </div>
+
+          <div class="flex gap-4 py-5" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div class="mt-0.5 shrink-0" style="color:#D4AF37;">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest block mb-1">所在地</span>
+              <span class="text-base text-white">〒352-0011<br>埼玉県新座市野火止1-16-13</span>
+            </div>
+          </div>
+
+          <div class="flex gap-4 py-5">
+            <div class="mt-0.5 shrink-0" style="color:#D4AF37;">
+              <i data-lucide="info" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest block mb-2">主な事業分野</span>
+              <ul class="space-y-1.5 text-sm text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background:#D4AF37;"></span>
+                  中小企業、個人事業主向け会計コンサルティング
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background:#D4AF37;"></span>
+                  独立系ファイナンシャルアドバイザー（IFA）業務
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background:#D4AF37;"></span>
+                  助成金、公的補助金に関する経営改善アドバイザリー
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Map visual -->
+      <div class="lg:col-span-7 reveal reveal-delay-1">
+        <div class="relative rounded-3xl overflow-hidden"
+             style="background:#0D0D0D; border:1px solid rgba(255,255,255,0.07);
+                    box-shadow:0 32px 80px rgba(0,0,0,0.5); aspect-ratio:16/10;">
+
+          <!-- Dot grid background -->
+          <div class="absolute inset-0 pointer-events-none"
+               style="background-image:radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+                      background-size:20px 20px;"></div>
+
+          <!-- Gradient overlay -->
+          <div class="absolute inset-0 pointer-events-none"
+               style="background:linear-gradient(135deg,rgba(24,24,24,0.4),rgba(13,13,13,0.7));"></div>
+
+          <!-- Abstract map SVG -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-20">
+            <svg class="w-4/5 h-4/5" viewBox="0 0 100 100" fill="none"
+                 stroke="#D4AF37" stroke-width="0.4">
+              <circle cx="50" cy="50" r="38" stroke-dasharray="3 5"/>
+              <circle cx="50" cy="50" r="22" stroke-dasharray="2 4" opacity="0.6"/>
+              <line x1="12" y1="50" x2="88" y2="50" stroke-dasharray="1 4"/>
+              <line x1="50" y1="12" x2="50" y2="88" stroke-dasharray="1 4"/>
+              <path d="M15 25 Q50 35 85 25 M15 75 Q50 65 85 75
+                       M25 15 Q35 50 25 85 M75 15 Q65 50 75 85" opacity="0.3"/>
+              <circle cx="50" cy="50" r="2" fill="#D4AF37" stroke="none"/>
+              <circle cx="50" cy="50" r="5" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.6"/>
+            </svg>
+          </div>
+
+          <!-- Content overlay -->
+          <div class="absolute inset-0 flex flex-col justify-between p-8">
+            <div class="flex justify-between items-start">
+              <div class="space-y-1">
+                <span class="px-2.5 py-1 rounded text-[10px] font-semibold uppercase tracking-wider"
+                      style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); color:#D4AF37;">
+                  Niiza, Saitama
+                </span>
+                <h3 class="text-lg font-bold text-white mt-2">埼玉県新座市野火止</h3>
+              </div>
+              <div class="w-9 h-9 rounded-full flex items-center justify-center"
+                   style="background:rgba(212,175,55,0.1); color:#D4AF37;">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-5 space-y-2"
+                 style="background:rgba(24,24,24,0.92); border:1px solid rgba(255,255,255,0.06);
+                        backdrop-filter:blur(8px);">
+              <div class="flex items-center gap-2">
+                <i data-lucide="navigation" class="w-4 h-4 shrink-0" style="color:#D4AF37;"></i>
+                <span class="text-xs font-bold text-white">アクセス環境</span>
+              </div>
+              <p class="text-xs text-gray-400 font-light leading-relaxed">
+                新座駅を中心に、埼玉県内・都内全域の事業主様への訪問・
+                オンラインコンサルティングを提供。落ち着いた財務設計と
+                機動的なアドバイスをお届けする地域密着の財務パートナーです。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer style="background:#0D0D0D; border-top:1px solid rgba(255,255,255,0.05);">
+    <div class="max-w-7xl mx-auto px-6 py-14 flex flex-col items-center gap-6">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center"
+             style="background:rgba(212,175,55,0.15); color:#D4AF37;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 3L2 9L7 8L9 3H4Z"/>
+            <path d="M20 3L22 9L17 8L15 3H20Z"/>
+            <circle cx="8"  cy="13" r="1.5"/>
+            <circle cx="16" cy="13" r="1.5"/>
+            <path d="M10.5 17C10.5 17 11.2 18 12 18C12.8 18 13.5 17 13.5 17"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <span class="font-display text-lg font-bold tracking-[0.18em] text-white">NECOKRO</span>
+      </div>
+
+      <!-- Nav links -->
+      <nav class="flex flex-wrap justify-center gap-6">
+        <a href="#about"     class="text-xs text-gray-500 hover:text-brand-gold transition-colors tracking-wider uppercase">Vision</a>
+        <a href="#services"  class="text-xs text-gray-500 hover:text-brand-gold transition-colors tracking-wider uppercase">Services</a>
+        <a href="#strengths" class="text-xs text-gray-500 hover:text-brand-gold transition-colors tracking-wider uppercase">Features</a>
+        <a href="#simulator" class="text-xs text-gray-500 hover:text-brand-gold transition-colors tracking-wider uppercase">Diagnosis</a>
+        <a href="#office"    class="text-xs text-gray-500 hover:text-brand-gold transition-colors tracking-wider uppercase">Office</a>
+      </nav>
+
+      <!-- Divider -->
+      <div class="w-24 h-px" style="background:linear-gradient(90deg,transparent,rgba(212,175,55,0.3),transparent);"></div>
+
+      <!-- Copyright -->
+      <div class="text-center space-y-1">
+        <p class="text-xs text-gray-500">&copy; 2026 NECOKRO / Tomoyoshi Suzuki. All Rights Reserved.</p>
+        <p class="text-[10px] text-gray-600">
+          本Webサイトに記載されている情報の不適切な複製・転載を禁じます。プライバシーポリシーに準拠します。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script>
+    // ---- Lucide icons ----
+    lucide.createIcons();
+
+    // ---- Mobile menu toggle ----
+    const menuBtn  = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ---- Header scroll effect ----
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.style.background = 'rgba(13,13,13,0.97)';
+        header.style.boxShadow  = '0 4px 24px rgba(0,0,0,0.6)';
+      } else {
+        header.style.background = 'rgba(13,13,13,0.85)';
+        header.style.boxShadow  = 'none';
+      }
+    });
+
+    // ---- Scroll reveal ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ---- Quiz data ----
+    const quizData = [
+      {
+        question: "Q1. 現在の事業形態はどちらですか？",
+        options: [
+          { text: "法人（合同会社・株式会社など）",  next: 1, weights: { grants: 3, stability: 1 } },
+          { text: "個人事業主・フリーランス",          next: 1, weights: { grants: 1, stability: 3 } }
+        ]
+      },
+      {
+        question: "Q2. 近いうちに従業員の雇用や研修をおこなう予定はありますか？",
+        options: [
+          { text: "はい（採用やスタッフの育成計画がある）", next: 2, weights: { grants: 5, safety: 1 } },
+          { text: "いいえ（現段階では予定はない）",           next: 2, weights: { grants: 0, safety: 3 } }
+        ]
+      },
+      {
+        question: "Q3. 事業のためのITツール・設備の導入費用はどれくらい必要ですか？",
+        options: [
+          { text: "大きなシステムや機械を導入したい（50万円以上）", next: 3, weights: { grants: 4, cash: 4 } },
+          { text: "小規模・既存ツールで十分（あまり必要ない）",      next: 3, weights: { grants: 1, cash: 1 } }
+        ]
+      },
+      {
+        question: "Q4. 現在の経営、または個人の資金計画における最も大きな関心事は？",
+        options: [
+          { text: "日々の資金繰りや節税、公的支援の活用",        next: 'result', weights: { grants: 4, accounting: 4 } },
+          { text: "将来に向けた中長期の資産形成・退職金設計",    next: 'result', weights: { ifa: 5, accounting: 1 } }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let score = { grants: 0, stability: 0, safety: 0, cash: 0, accounting: 0, ifa: 0 };
+
+    function loadQuestion() {
+      const quiz = quizData[currentStep];
+
+      document.getElementById('step-label').textContent = `STEP ${currentStep + 1} of ${quizData.length}`;
+      document.getElementById('progress-bar').style.width = `${((currentStep + 1) / quizData.length) * 100}%`;
+      document.getElementById('question-text').textContent = quiz.question;
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      quiz.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option w-full p-4 text-left text-sm text-gray-300 flex items-center justify-between gap-3';
+        btn.innerHTML = `
+          <span>${option.text}</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 shrink-0"></i>
+        `;
+        btn.onclick = () => handleAnswer(option);
+        container.appendChild(btn);
+      });
+
+      lucide.createIcons();
+    }
+
+    function handleAnswer(option) {
+      for (const key in option.weights) {
+        if (score[key] !== undefined) score[key] += option.weights[key];
+      }
+      if (option.next === 'result') {
+        showResult();
+      } else {
+        currentStep = option.next;
+        loadQuestion();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('result-container').classList.remove('hidden');
+      document.getElementById('step-label').textContent = '診断完了';
+      document.getElementById('progress-bar').style.width = '100%';
+
+      let title, desc;
+
+      if (score.grants > score.ifa) {
+        title = "助成金獲得・公的融資の最大化を狙うべきステージです";
+        desc  = "あなたの事業は、雇用要件やITツール導入などの国の支援施策に適合する可能性が非常に高いです。まずは会計コンサルタントによる予算とキャッシュフローの精査を行い、さらに返済不要な「雇用調整・教育関連助成金」を確実に申請するための労働環境整備をおすすめします。これにより、経営の安全性を格段に高めることができます。";
+      } else {
+        title = "中長期的な「資産防衛」と財務効率化に焦点を当てるべきステージです";
+        desc  = "あなたは財務の基礎部分を整えつつ、経営者個人の将来に向けた「資産の最大化」や「事業承継に向けた資金プラン」を組むべきベストタイミングにあります。独立中立のIFAとして、特定の銀行や証券会社の利益に縛られないポートフォリオをご提示し、税制優遇制度を最大活用しながら強固な個人資産の構築をご案内いたします。";
+      }
+
+      document.getElementById('result-title').textContent       = title;
+      document.getElementById('result-description').textContent = desc;
+      lucide.createIcons();
+    }
+
+    function resetQuiz() {
+      currentStep = 0;
+      score = { grants: 0, stability: 0, safety: 0, cash: 0, accounting: 0, ifa: 0 };
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('result-container').classList.add('hidden');
+      loadQuestion();
+    }
+
+    // ---- Initial load ----
+    window.addEventListener('load', () => {
+      loadQuestion();
+    });
+  </script>
+
+</body>
+</html>
